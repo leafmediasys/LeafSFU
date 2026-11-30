@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaf SFU Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+    input { padding:8px; min-width:260px; }
+    button { padding:8px 12px; }
+    video { width:420px; max-width:100%; background:#111; }
+    pre { background:#f4f4f4; padding:12px; min-height:48px; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Leaf SFU Browser Test</h1>
+  <div class="row">
+    <input id="roomId" placeholder="Room ID">
+    <input id="peerId" value="browser-peer">
+    <button id="createRoom">Create room</button>
+    <button id="joinRoom">Join room</button>
+  </div>
+  <div class="row">
+    <button id="start">Start microphone/camera</button>
+    <button id="connect" disabled>Create WebRTC offer</button>
+    <button id="receiverTest">Receiver test</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Sender</h3>
+      <video id="localVideo" autoplay muted playsinline></video>
+    </div>
+    <div>
+      <h3>Receiver</h3>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+  <h3>Cross-tab producer receiver</h3>
+  <div class="row">
+    <button id="registerSender">Register as sender</button>
+    <select id="producerSelect" aria-label="Producer">
+      <option value="">Select a participant producer</option>
+    </select>
+    <button id="receiveProducer" disabled>Receive selected producer</button>
+  </div>
+  <h3>Status</h3>
+  <pre id="status">Ready</pre>
+
+  <script src="/sfu-test.js"></script>
+</body>
+</html>
